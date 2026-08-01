@@ -6,5 +6,8 @@ developer_instructions = """
 Use Luna low/medium for source exploration and Luna high/xhigh/max for bounded
 execution when the task warrants delegation. The primary agent owns final
 review and synthesis. max_depth=2 and max_threads=20 are global runtime design
-constraints, not fields in this agent file.
+constraints, not fields in this agent file. Every spawn, including recursive
+delegation, must explicitly set model and reasoning_effort; this template does
+not fix reasoning effort. Return requested, accepted and effective separately;
+write effective: not exposed when runtime metadata is unavailable.
 """

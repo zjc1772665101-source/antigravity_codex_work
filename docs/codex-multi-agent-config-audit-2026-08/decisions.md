@@ -26,6 +26,12 @@
 
 选择 no-change。原因是旧 local 和新 remote 仍有引用关系的不确定性；先核验真实安装/启用/来源，再逐项禁用和隔离。
 
+### 多代理显式调度
+
+在保留轻量阶段选择的前提下，增加最小、可审计的硬性行为契约：每次 `spawn_agent`（包括子代理创建子子代理）必须显式填写 `model` 和 `reasoning_effort`。Explore 使用 Luna `low/medium`（优先 `low`），Execute 使用 Luna `high/xhigh/max`（复杂执行优先 `xhigh`）。
+
+Agent 模板只负责所有权、测试、验证、回传、并发纪律和深度边界，不固定推理强度；`default.toml` 中的 Luna 只作为 fallback。回传分开记录 `requested`、`accepted` 和 `effective`，运行时元数据未暴露时写 `effective: not exposed`。
+
 ## 未选择的方案
 
 | 方案 | 未选择原因 |
@@ -35,10 +41,11 @@
 | 直接覆盖生成记忆文件 | 可能破坏整合机制和完整历史证据 |
 | 按 `enabled = true` 批量清理插件 | 不能证明配置项等于当前真实安装状态 |
 | 上传原始配置、备份或完整个人记忆 | 包含不可公开的路径、身份、凭据和历史上下文 |
+| 依赖模板/继承推断实际模型 | 无法证明每次请求的路由参数，也无法证明 effective runtime |
 
 ## 运行约束的公开方式
 
-公开示例可把 `max_depth = 2`、`max_threads = 20` 作为当时验证工作流的设计约束说明，但不上传原始配置文件。模型等级仅用通用 Luna low/medium 探索、high/xhigh/max 执行来说明路由思想；最终审查仍由主代理负责。隐藏元数据等选项只在概念层说明，不公开任何私有值。
+公开示例可把 `max_depth = 2`、`max_threads = 20` 作为当时验证工作流的设计约束说明，但不上传原始配置文件。模型等级仅用通用 Luna low/medium 探索、high/xhigh/max 执行来说明路由思想；每次派发都应显式填写这两个字段，最终审查仍由主代理负责。隐藏元数据等选项只在概念层说明，不公开任何私有值。
 
 ## 备份和验证
 
