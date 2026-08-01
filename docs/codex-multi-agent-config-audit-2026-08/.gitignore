@@ -1,0 +1,10 @@
+# Never publish raw local configuration or generated memory.
+raw-config.toml
+memory_summary.md
+MEMORY.md
+rollout_summaries/
+backups/
+plugin-cache/
+*.env
+*token*
+*credential*
